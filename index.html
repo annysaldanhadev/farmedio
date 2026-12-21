@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Farmedio</title>
+  <meta name="claude:search" content="Aplicativo simples em português que mostra se um remédio está na lista gratuita da Farmácia Popular e o que levar para retirar, e lista farmácias participantes de todo o Brasil por cidade e bairro. A pessoa escaneia a caixa, escreve o nome ou escolhe pela doença. Tem botões grandes, fundo branco, leitura em voz alta, letra ajustável e menu fixo embaixo.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Farmedio">
+
+  <!-- Aplica o modo claro/escuro escolhido antes de desenhar a página (evita piscar) -->
+  <script>
+    try {
+      const tema = localStorage.getItem('tema');
+      if (tema) document.documentElement.dataset.theme = tema === 'escuro' ? 'dark' : 'light';
+    } catch {}
+  </script>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icones/farmedio-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icones/farmedio-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icones/farmedio-180.png">
+
+  <link rel="stylesheet" href="assets/css/variaveis.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/componentes.css">
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
+
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div id="abertura" aria-hidden="true">
+    <img src="assets/icones/farmedio-512.png" alt="">
+    <span>Farmedio</span>
+  </div>
+
+  <header>
+    <button id="voltar" type="button" hidden>← Voltar</button>
+    <img id="marca" src="assets/icones/farmedio-192.png" alt="Farmedio" width="40" height="40">
+    <span class="dir">
+      <button id="ouvir" type="button">Ouvir</button>
+      <button id="letra" type="button" aria-label="Aumentar a letra">A+</button>
+      <button id="tema" type="button" aria-label="Mudar entre modo claro e escuro"></button>
+    </span>
+  </header>
+
+  <main id="tela" tabindex="-1"><h1>Seu remédio sai de graça?</h1></main>
+
+  <footer>
+    <p>Projeto independente, não é um site do governo. Lista de remédios de 31/08/2026 e de códigos de barras de 16/10/2026. Confirme sempre na farmácia.</p>
+  </footer>
+
+  <nav id="menu" aria-label="Menu principal"></nav>
+</body>
+</html>

@@ -1,0 +1,186 @@
+/* Estrutura da página: cabeçalho, conteúdo, rodapé e menu fixo */
+
+/* ---------- Cabeçalho ---------- */
+header {
+  background: var(--bg);
+  color: var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) max(16px, calc(50vw - 310px)) 10px;
+}
+
+header button {
+  font: 600 .9rem/1.1 var(--f);
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 2px solid var(--linha);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* Botão A+ / A− */
+#letra {
+  min-width: 48px;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+/* Botão de sol/lua: só o ícone */
+#tema {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  padding: 0;
+}
+
+#tema svg {
+  width: 28px;
+  height: 28px;
+  color: var(--icone);
+}
+
+header button[aria-pressed=true] {
+  border-color: var(--ink);
+  font-weight: 800;
+}
+
+/* Só o ícone do Farmedio; o nome aparece na abertura */
+#marca {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+
+.dir {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+@media (max-width: 420px) {
+  #voltar:not([hidden]) + #marca { display: none; }
+  header { justify-content: flex-start; }
+}
+
+/* ---------- Conteúdo ---------- */
+main {
+  flex: 1;
+  outline: 0;
+}
+
+.faixa,
+.corpo,
+footer {
+  padding: 20px max(16px, calc(50vw - 310px));
+}
+
+.faixa {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* ---------- Rodapé ---------- */
+footer {
+  border-top: 2px solid var(--linha);
+  font-size: .88rem;
+}
+
+/* ---------- Menu fixo embaixo ---------- */
+#menu {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  background: var(--bg);
+  border-top: 2px solid var(--linha);
+  /* Folga nas laterais e embaixo para os cantos redondos da tela (iPhone) não cortarem as abas */
+  padding:
+    8px
+    max(16px, calc(50vw - 310px), env(safe-area-inset-right, 0px))
+    max(12px, calc(8px + env(safe-area-inset-bottom, 0px)))
+    max(16px, calc(50vw - 310px), env(safe-area-inset-left, 0px));
+}
+
+#menu a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 60px;
+  border-radius: 12px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: min(.82rem, 3.6vw);
+  overflow-wrap: anywhere;
+  text-align: center;
+  line-height: 1.1;
+}
+
+#menu svg {
+  width: 28px;
+  height: 28px;
+  color: var(--icone);
+}
+
+/* Aba atual: texto forte e um traço reto embaixo */
+#menu a.ativo {
+  font-weight: 800;
+  background: linear-gradient(var(--ink), var(--ink)) center bottom / 40% 4px no-repeat;
+}
+
+#menu a:focus-visible { outline-offset: -4px; }
+
+/* ---------- Abertura: logo entra, nome sobe, tudo some em ~1,4 s ---------- */
+#abertura {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  background: var(--bg);
+  color: var(--ink);
+  animation: abertura-some .35s ease-in 1.05s forwards;
+}
+
+#abertura img {
+  width: 112px;
+  height: 112px;
+  border-radius: 26px;
+  animation: abertura-logo .6s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+
+#abertura span {
+  font-size: 2rem;
+  font-weight: 800;
+  animation: abertura-nome .45s ease-out .3s both;
+}
+
+@keyframes abertura-logo {
+  from { opacity: 0; transform: scale(.6) rotate(-8deg); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes abertura-nome {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes abertura-some {
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* Quem pediu menos movimento no celular não vê a abertura */
+@media (prefers-reduced-motion: reduce) {
+  #abertura { display: none; }
+}
